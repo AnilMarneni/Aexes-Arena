@@ -1,0 +1,919 @@
+/* ==========================================================================
+   AUTHENTIC RETRO INDUSTRIAL / CYBER-TACTICAL ARCADE DESIGN SYSTEM
+   Full Discrete Arena Grid Matrix with Laser Perimeters & Reactor Conduits
+   ========================================================================== */
+
+:root {
+  --phosphor-green: #00ff66;
+  --phosphor-dim: #008f39;
+  --safety-orange: #ff5500;
+  --safety-amber: #ffaa00;
+  --alert-red: #ff3344;
+  --cold-cyan: #00e5ff;
+  
+  --chassis-bg: #070a0f;
+  --chassis-surface: #0f151f;
+  --chassis-card: #141c29;
+  --chassis-border: #233145;
+  --chassis-bevel-light: #374d6b;
+  --chassis-bevel-dark: #05080c;
+  
+  --lcd-bg: #040906;
+  --lcd-border: #0f2416;
+  --lcd-text: #00ff66;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background-color: var(--chassis-bg);
+  background-image: 
+    radial-gradient(ellipse at 50% 0%, #152233 0%, #070a0f 75%),
+    linear-gradient(#121a24 1px, transparent 1px),
+    linear-gradient(90deg, #121a24 1px, transparent 1px);
+  background-size: 100% 100%, 32px 32px, 32px 32px;
+  color: #c9d8e8;
+  font-family: 'Space Mono', monospace;
+  min-height: 100vh;
+}
+
+/* Screen CRT & Scanline Overlay */
+.crt-screen-container {
+  position: relative;
+  min-height: 100vh;
+  max-width: 1220px;
+  margin: auto;
+  padding: 16px 20px 40px;
+}
+
+.crt-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  background: 
+    linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+    linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.015), rgba(0, 100, 255, 0.03));
+  background-size: 100% 3px, 6px 100%;
+  opacity: 0.8;
+}
+
+/* Top Hardware Chassis Header */
+.hardware-header {
+  background: var(--chassis-surface);
+  border: 2px solid var(--chassis-border);
+  box-shadow: 
+    inset 1px 1px 0 var(--chassis-bevel-light),
+    inset -1px -1px 0 var(--chassis-bevel-dark),
+    0 8px 24px rgba(0, 0, 0, 0.8);
+  padding: 14px 20px;
+  margin-bottom: 16px;
+  position: relative;
+}
+
+/* Corner Bolt Rivets */
+.hardware-header::before,
+.hardware-header::after,
+.panel-module::before,
+.panel-module::after {
+  content: '✚';
+  position: absolute;
+  font-size: 8px;
+  color: #486180;
+  text-shadow: 0 1px 0 #000;
+  line-height: 1;
+}
+
+.hardware-header::before,
+.panel-module::before { top: 4px; left: 6px; }
+.hardware-header::after,
+.panel-module::after { bottom: 4px; right: 6px; }
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.brand-title {
+  display: flex;
+  flex-direction: column;
+}
+
+.system-tag {
+  font-family: 'Silkscreen', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  color: var(--safety-amber);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+/* Mechanical LED Diode */
+.led-diode {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--phosphor-green);
+  box-shadow: 0 0 10px var(--phosphor-green), inset 0 0 2px #fff;
+  display: inline-block;
+}
+
+.led-diode.pending {
+  background: var(--safety-amber);
+  box-shadow: 0 0 10px var(--safety-amber);
+  animation: led-blink 0.5s infinite alternate;
+}
+
+.led-diode.error {
+  background: var(--alert-red);
+  box-shadow: 0 0 10px var(--alert-red);
+}
+
+@keyframes led-blink {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+h1.arcade-logo {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(1.3rem, 3vw, 2.1rem);
+  color: #f0f7ff;
+  margin: 4px 0;
+  letter-spacing: -0.04em;
+  text-shadow: 
+    2px 2px 0 var(--chassis-bevel-dark),
+    0 0 12px rgba(0, 229, 255, 0.4);
+}
+
+h1.arcade-logo span {
+  color: var(--safety-orange);
+  text-shadow: 
+    2px 2px 0 #6e2400,
+    0 0 14px rgba(255, 85, 0, 0.8);
+}
+
+.system-desc {
+  font-size: 0.72rem;
+  color: #8da4be;
+  letter-spacing: 0.06em;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pilot-tag {
+  background: var(--lcd-bg);
+  border: 2px inset var(--lcd-border);
+  padding: 6px 12px;
+  font-family: 'VT323', monospace;
+  font-size: 1.25rem;
+  color: var(--lcd-text);
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 6px var(--phosphor-green);
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.pilot-tag small {
+  font-family: 'Silkscreen', monospace;
+  font-size: 0.55rem;
+  color: #00aa44;
+  letter-spacing: 0.15em;
+}
+
+/* 3D Tactile Arcade Buttons */
+.retro-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.62rem;
+  color: #0d131a;
+  background: #2085d4;
+  background-image: linear-gradient(180deg, #38a5fc 0%, #156fb8 100%);
+  border: none;
+  padding: 10px 14px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  box-shadow: 
+    inset 2px 2px 0 rgba(255, 255, 255, 0.45),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.5),
+    0 4px 0 #0c3e66,
+    0 6px 12px rgba(0, 0, 0, 0.7);
+  transition: all 0.05s ease-out;
+}
+
+.retro-btn:hover:not(:disabled) { filter: brightness(1.15); }
+.retro-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 
+    inset 2px 2px 0 rgba(0, 0, 0, 0.6),
+    inset -2px -2px 0 rgba(255, 255, 255, 0.2),
+    0 1px 0 #0c3e66;
+}
+
+.retro-btn.orange-btn {
+  background: #ff5500;
+  background-image: linear-gradient(180deg, #ff772e 0%, #d94400 100%);
+  box-shadow: 
+    inset 2px 2px 0 rgba(255, 255, 255, 0.45),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.5),
+    0 4px 0 #7a2600,
+    0 6px 12px rgba(0, 0, 0, 0.7);
+}
+
+.retro-btn.green-btn {
+  background: #00cc55;
+  background-image: linear-gradient(180deg, #2beb77 0%, #00993f 100%);
+  box-shadow: 
+    inset 2px 2px 0 rgba(255, 255, 255, 0.45),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.5),
+    0 4px 0 #005c26,
+    0 6px 12px rgba(0, 0, 0, 0.7);
+}
+
+.retro-btn.sfx-toggle {
+  font-family: 'Silkscreen', monospace;
+  font-size: 0.65rem;
+  background: #202c3b;
+  background-image: linear-gradient(180deg, #2b3b4f 0%, #17202b 100%);
+  color: #9ab4d1;
+  box-shadow: 
+    inset 1px 1px 0 rgba(255, 255, 255, 0.2),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.5),
+    0 3px 0 #0d141c;
+}
+
+.retro-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: inset 1px 1px 0 #000 !important;
+}
+
+/* Recessed LCD Telemetry Dashboard Banner */
+.telemetry-rack {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.lcd-module {
+  background: var(--lcd-bg);
+  border: 2px solid var(--chassis-border);
+  box-shadow: 
+    inset 2px 2px 6px #000,
+    0 4px 10px rgba(0, 0, 0, 0.5);
+  padding: 8px 14px;
+  position: relative;
+}
+
+.lcd-label {
+  font-family: 'Silkscreen', monospace;
+  font-size: 0.55rem;
+  color: #3b6b50;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+  display: block;
+}
+
+.lcd-digits {
+  font-family: 'VT323', monospace;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--lcd-text);
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 8px var(--phosphor-green);
+  font-variant-numeric: tabular-nums;
+}
+
+.lcd-module.amber-lcd .lcd-label { color: #735310; }
+.lcd-module.amber-lcd .lcd-digits {
+  color: var(--safety-amber);
+  text-shadow: 0 0 8px var(--safety-amber);
+}
+
+.lcd-module.combo-active {
+  border-color: var(--safety-orange);
+  animation: lcd-alarm 0.8s infinite alternate;
+}
+
+@keyframes lcd-alarm {
+  0% { box-shadow: inset 2px 2px 6px #000, 0 0 8px rgba(255, 85, 0, 0.4); }
+  100% { box-shadow: inset 2px 2px 6px #000, 0 0 16px rgba(255, 85, 0, 0.8); }
+}
+
+/* ==========================================================================
+   AUTHENTIC CYBER ARENA GRID VIEWPORT
+   Heavy steel perimeter walls, illuminated axes, tactical quadrants, tile pads
+   ========================================================================== */
+
+.arcade-viewport {
+  height: min(65vh, 660px);
+  min-height: 420px;
+  margin-bottom: 18px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #05080e;
+  border: 4px solid #1c2738;
+  border-radius: 4px;
+  box-shadow: 
+    inset 0 0 120px #020407,
+    0 12px 35px rgba(0, 0, 0, 0.95);
+}
+
+/* Tactile Discrete Grid Matrix (25x25 Cells with intersection markers) */
+.grid-canvas-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: 
+    linear-gradient(rgba(30, 48, 71, 0.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 48, 71, 0.5) 1px, transparent 1px),
+    radial-gradient(circle, rgba(0, 229, 255, 0.25) 1px, transparent 1px);
+  background-size: 3.846% 3.846%, 3.846% 3.846%, 3.846% 3.846%;
+  background-position: 50% 50%;
+  opacity: 0.85;
+}
+
+/* Industrial Outer Laser Fence & Hazard Boundary Walls */
+.grid-laser-fence {
+  position: absolute;
+  inset: 14px;
+  border: 2px solid rgba(0, 229, 255, 0.4);
+  box-shadow: 
+    0 0 15px rgba(0, 229, 255, 0.25),
+    inset 0 0 25px rgba(0, 229, 255, 0.08);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.grid-laser-fence::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border: 1px dashed rgba(255, 170, 0, 0.35);
+  pointer-events: none;
+}
+
+/* Tactical Quadrant Markings */
+.quadrant-label {
+  position: absolute;
+  font-family: 'Silkscreen', monospace;
+  font-size: 0.52rem;
+  color: rgba(77, 107, 145, 0.45);
+  letter-spacing: 0.14em;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.quadrant-nw { top: 28px; left: 28px; }
+.quadrant-ne { top: 28px; right: 28px; text-align: right; }
+.quadrant-sw { bottom: 28px; left: 28px; }
+.quadrant-se { bottom: 28px; right: 28px; text-align: right; }
+
+/* Major Coordinate Axes Conduits (X=0, Y=0) */
+.axis-conduit-x {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+  background: linear-gradient(90deg, transparent 0%, rgba(0, 229, 255, 0.6) 30%, rgba(0, 229, 255, 0.8) 50%, rgba(0, 229, 255, 0.6) 70%, transparent 100%);
+  box-shadow: 0 0 8px rgba(0, 229, 255, 0.4);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.axis-conduit-y {
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 229, 255, 0.6) 30%, rgba(0, 229, 255, 0.8) 50%, rgba(0, 229, 255, 0.6) 70%, transparent 100%);
+  box-shadow: 0 0 8px rgba(0, 229, 255, 0.4);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Mechanical Corner Blast Shields */
+.corner-bracket {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-color: #4a688f;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.corner-tl { top: 6px; left: 6px; border-top: 4px solid; border-left: 4px solid; }
+.corner-tr { top: 6px; right: 6px; border-top: 4px solid; border-right: 4px solid; }
+.corner-bl { bottom: 6px; left: 6px; border-bottom: 4px solid; border-left: 4px solid; }
+.corner-br { bottom: 6px; right: 6px; border-bottom: 4px solid; border-right: 4px solid; }
+
+.viewport-header {
+  position: absolute;
+  top: 10px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  justify-content: space-between;
+  color: #4d6b91;
+  font-family: 'Silkscreen', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.viewport-footer {
+  position: absolute;
+  bottom: 10px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  justify-content: space-between;
+  color: #38506e;
+  font-family: 'Silkscreen', monospace;
+  font-size: 0.54rem;
+  letter-spacing: 0.1em;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Center Reactor Core Platform at (0, 0) */
+.reactor-core-wrap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 100px;
+  height: 100px;
+  pointer-events: none;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+}
+
+.reactor-core-platform {
+  position: absolute;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #102238 0%, #07101c 80%);
+  border: 2px solid rgba(0, 229, 255, 0.5);
+  box-shadow: 
+    0 0 20px rgba(0, 229, 255, 0.4),
+    inset 0 0 15px rgba(0, 229, 255, 0.3);
+}
+
+.reactor-core-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  opacity: 0.6;
+  filter: drop-shadow(0 0 18px var(--cold-cyan));
+  animation: core-spin 35s linear infinite;
+}
+
+@keyframes core-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Discrete Tile Highlighting Under Objects */
+
+/* Holographic Shard Spawn Pedestal */
+.shard-pedestal {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  transform: translate(-50%, -50%);
+  border: 1px dashed currentColor;
+  border-radius: 4px;
+  box-shadow: 0 0 10px currentColor, inset 0 0 8px currentColor;
+  opacity: 0.45;
+  animation: pedestal-pulse 2s infinite alternate ease-in-out;
+  pointer-events: none;
+  z-index: 3;
+}
+
+@keyframes pedestal-pulse {
+  0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.3; }
+  100% { transform: translate(-50%, -50%) scale(1.15); opacity: 0.65; }
+}
+
+/* Collectible Shards */
+.shard-item {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.shard-img {
+  width: 36px;
+  height: 36px;
+  object-fit: cover;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+}
+
+.shard-img-plasma {
+  animation: shard-hover 2.2s infinite ease-in-out;
+  filter: drop-shadow(0 0 12px var(--cold-cyan));
+}
+
+.shard-img-overdrive {
+  animation: shard-hover 2.8s infinite ease-in-out 0.4s;
+  filter: drop-shadow(0 0 14px var(--safety-amber));
+}
+
+.shard-img-quantum {
+  animation: shard-hover 1.8s infinite ease-in-out 0.8s;
+  filter: drop-shadow(0 0 16px var(--alert-red));
+}
+
+@keyframes shard-hover {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4px) scale(1.1); }
+}
+
+.shard-badge {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.48rem;
+  margin-top: -2px;
+  text-shadow: 0 0 4px #000, 0 1px 2px #000;
+  letter-spacing: -0.05em;
+}
+
+/* Snake Tail Segments (Snapped Discrete Tile Squares) */
+.trail-tile-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 3px;
+  background: var(--player-color);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 0 12px var(--player-color), inset 0 0 6px rgba(0, 0, 0, 0.6);
+  z-index: 4;
+  pointer-events: none;
+  transition: all 0.2s ease-out;
+}
+
+/* Player Active Tile Pad */
+.player-tile-beacon {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--player-color);
+  background: rgba(0, 229, 255, 0.05);
+  box-shadow: 0 0 14px var(--player-color), inset 0 0 10px var(--player-color);
+  pointer-events: none;
+  z-index: 4;
+  transition: left 0.28s cubic-bezier(0.2, 1.2, 0.4, 1), top 0.28s cubic-bezier(0.2, 1.2, 0.4, 1);
+}
+
+.player-tile-beacon::before,
+.player-tile-beacon::after {
+  content: '';
+  position: absolute;
+  background: var(--player-color);
+}
+
+.player-tile-beacon::before {
+  width: 6px;
+  height: 2px;
+  left: -2px;
+  top: -2px;
+}
+
+.player-tile-beacon::after {
+  height: 6px;
+  width: 2px;
+  left: -2px;
+  top: -2px;
+}
+
+/* Player Avatar Node */
+.avatar-node {
+  z-index: 8;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  transition: left 0.28s cubic-bezier(0.2, 1.2, 0.4, 1), top 0.28s cubic-bezier(0.2, 1.2, 0.4, 1);
+}
+
+.avatar-chassis {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #0d1622;
+  border: 2px solid var(--player-color);
+  box-shadow: 
+    0 0 16px var(--player-color),
+    inset 0 0 8px rgba(0, 0, 0, 0.8);
+}
+
+.pilot-ship-img {
+  width: 38px;
+  height: 38px;
+  object-fit: cover;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+}
+
+.avatar-node.is-pending .avatar-chassis {
+  animation: pending-ping 0.5s infinite alternate;
+}
+
+@keyframes pending-ping {
+  0% { transform: scale(0.95); filter: brightness(0.8); }
+  100% { transform: scale(1.1); filter: brightness(1.3); }
+}
+
+.avatar-label {
+  z-index: 9;
+  position: absolute;
+  top: 46px;
+  font-family: 'Silkscreen', monospace;
+  font-size: 0.58rem;
+  color: #fff;
+  background: rgba(6, 12, 18, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 2px 6px;
+  border-radius: 2px;
+  white-space: nowrap;
+  letter-spacing: 0.05em;
+  text-shadow: 0 1px 2px #000;
+}
+
+.leader-crown-img {
+  position: absolute;
+  top: -24px;
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  mix-blend-mode: screen;
+  z-index: 10;
+  filter: drop-shadow(0 0 10px var(--safety-amber));
+  animation: crown-float 1.5s infinite ease-in-out;
+}
+
+@keyframes crown-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* Floating Retro Score Popups */
+.floating-text {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.65rem;
+  color: #fff;
+  z-index: 20;
+  pointer-events: none;
+  animation: score-fly 1.2s forwards cubic-bezier(0.1, 0.9, 0.2, 1);
+  text-shadow: 0 0 8px var(--phosphor-green), 0 2px 4px #000;
+  white-space: nowrap;
+}
+
+@keyframes score-fly {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(0.8); }
+  40% { opacity: 1; transform: translate(-50%, -90%) scale(1.15); }
+  100% { opacity: 0; transform: translate(-50%, -150%) scale(1); }
+}
+
+/* Lower Control Deck (Industrial 3-Column Chassis) */
+.hardware-deck {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 0.9fr;
+  gap: 16px;
+}
+
+.panel-module {
+  background: var(--chassis-surface);
+  border: 2px solid var(--chassis-border);
+  box-shadow: 
+    inset 1px 1px 0 var(--chassis-bevel-light),
+    inset -1px -1px 0 var(--chassis-bevel-dark),
+    0 6px 20px rgba(0, 0, 0, 0.7);
+  padding: 16px 18px;
+  position: relative;
+}
+
+.hazard-tape {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--safety-amber),
+    var(--safety-amber) 8px,
+    #111722 8px,
+    #111722 16px
+  );
+}
+
+.module-header {
+  font-family: 'Silkscreen', monospace;
+  font-size: 0.62rem;
+  color: var(--safety-amber);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-top: 4px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.module-header::before {
+  content: '■';
+  color: var(--safety-orange);
+  font-size: 0.6rem;
+}
+
+.telemetry-logs {
+  font-size: 0.78rem;
+  color: #92a9c4;
+  line-height: 1.5;
+}
+
+.radar-target-box {
+  margin-top: 10px;
+  background: #090e15;
+  border-left: 3px solid var(--cold-cyan);
+  padding: 8px 10px;
+  font-size: 0.74rem;
+  color: #d1e2f2;
+}
+
+.radar-target-box b {
+  color: var(--cold-cyan);
+  font-family: 'Silkscreen', monospace;
+  font-size: 0.62rem;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.tx-verify-btn {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--safety-orange);
+  font-family: 'Silkscreen', monospace;
+  font-size: 0.62rem;
+  text-decoration: none;
+  border-bottom: 1px dashed var(--safety-orange);
+  padding-bottom: 1px;
+}
+
+.tx-verify-btn:hover {
+  color: #fff;
+  border-bottom-style: solid;
+}
+
+.error-alert {
+  color: var(--alert-red);
+  font-weight: 700;
+  margin-top: 6px;
+  font-size: 0.72rem;
+}
+
+/* Leaderboard Ranking Table */
+.ranking-table {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ranking-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 8px;
+  font-size: 0.74rem;
+  border-bottom: 1px solid #1c2738;
+}
+
+.ranking-row.active-pilot {
+  background: rgba(0, 229, 255, 0.08);
+  border-left: 2px solid var(--cold-cyan);
+}
+
+.ranking-row .rank-num {
+  font-family: 'Silkscreen', monospace;
+  color: var(--safety-amber);
+  width: 24px;
+}
+
+.ranking-row .pilot-name {
+  flex: 1;
+  color: #d1e2f2;
+}
+
+.ranking-row .pilot-score {
+  font-family: 'VT323', monospace;
+  font-size: 1.25rem;
+  color: var(--phosphor-green);
+  text-shadow: 0 0 6px var(--phosphor-green);
+}
+
+/* Tactical D-Pad Controller */
+.dpad-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.dpad-cross {
+  display: grid;
+  grid-template-columns: 48px 48px 48px;
+  grid-template-rows: 44px 44px;
+  gap: 4px;
+  justify-content: center;
+  align-items: center;
+}
+
+.dpad-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.75rem;
+  color: #d1e2f2;
+  background: #1b2636;
+  background-image: linear-gradient(180deg, #25344a 0%, #151e2b 100%);
+  border: 1px solid #374d6b;
+  box-shadow: 
+    inset 1px 1px 0 rgba(255, 255, 255, 0.2),
+    inset -1px -1px 0 #070b10,
+    0 3px 0 #0a0f17;
+  cursor: pointer;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  transition: all 0.05s ease-out;
+}
+
+.dpad-btn:hover:not(:disabled) { filter: brightness(1.2); }
+.dpad-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 
+    inset 1px 1px 0 #000,
+    0 1px 0 #0a0f17;
+}
+
+.dpad-btn.up { grid-column: 2; grid-row: 1; }
+.dpad-btn.left { grid-column: 1; grid-row: 2; }
+.dpad-btn.down { grid-column: 2; grid-row: 2; }
+.dpad-btn.right { grid-column: 3; grid-row: 2; }
+
+.dpad-hint {
+  font-family: 'Silkscreen', monospace;
+  font-size: 0.52rem;
+  color: #557294;
+  letter-spacing: 0.08em;
+  margin-top: 10px;
+  text-align: center;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 860px) {
+  .hardware-deck { grid-template-columns: 1fr; }
+  .arcade-viewport { height: 52vh; min-height: 340px; }
+}
+
+@media (max-width: 600px) {
+  .crt-screen-container { padding: 12px 10px 30px; }
+  .header-inner { flex-direction: column; align-items: flex-start; }
+  h1.arcade-logo { font-size: 1.5rem; }
+}

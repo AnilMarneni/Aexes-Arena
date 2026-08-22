@@ -1,0 +1,1 @@
+export const arenaAbi=['function joined(address) view returns (bool)','function x(address) view returns (int32)','function y(address) view returns (int32)','function join()','function move(int32 dx,int32 dy)','event Moved(address indexed player,int32 x,int32 y)']
