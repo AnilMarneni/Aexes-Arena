@@ -17,7 +17,7 @@
 [![Vite](https://img.shields.io/badge/Vite-8.2-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev)
 [![License: MIT](https://img.shields.io/badge/License-MIT-00ff66?style=for-the-badge)](LICENSE)
 
-[🌐 Live Hosted DApp](https://aexes-arena.vercel.app) • [📜 Verified Smart Contract](https://testnet.monadexplorer.com/address/0xa89355a37E3486a4d736aA53079addCEFb29907c) • [📖 Pitch Deck & Rubric](#-hackathon-rubric--judge-evaluation-matrix)
+[🌐 Live Hosted DApp](https://aexes-arena-monad.vercel.app/) • [📜 Verified Smart Contract](https://testnet.monadexplorer.com/address/0xa89355a37E3486a4d736aA53079addCEFb29907c) • [📖 Pitch Deck & Rubric](#-hackathon-rubric--judge-evaluation-matrix)
 
 </div>
 
@@ -42,7 +42,7 @@
 
 | Resource | Value / Direct Link |
 | :--- | :--- |
-| **🌐 Public Live URL** | [`https://aexes-arena.vercel.app`](https://aexes-arena.vercel.app) *(or your deployed production link)* |
+| **🌐 Public Live URL** | [Open the live Aexes Arena DApp](https://aexes-arena-monad.vercel.app/) |
 | **📜 Contract Address** | [`0xa89355a37E3486a4d736aA53079addCEFb29907c`](https://testnet.monadexplorer.com/address/0xa89355a37E3486a4d736aA53079addCEFb29907c) |
 | **🔗 Block Explorer** | [Monad Testnet Explorer](https://testnet.monadexplorer.com) |
 | **⛓️ Chain ID** | `10143` (`0x279f` in hexadecimal) |
