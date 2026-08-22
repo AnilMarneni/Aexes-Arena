@@ -13,55 +13,57 @@
 
 [![Monad Testnet](https://img.shields.io/badge/Network-Monad%20Testnet%20(10143)-00e5ff?style=for-the-badge&logo=ethereum&logoColor=white)](https://testnet.monadexplorer.com)
 [![Smart Contract](https://img.shields.io/badge/Contract-0xa893...907c-ff5500?style=for-the-badge&logo=solidity&logoColor=white)](https://testnet.monadexplorer.com/address/0xa89355a37E3486a4d736aA53079addCEFb29907c)
+[![Deployment Status](https://img.shields.io/badge/Deployment-Live%20Production-00ff66?style=for-the-badge&logo=vercel&logoColor=white)](https://aexes-arena-monad.vercel.app/)
 [![React 19](https://img.shields.io/badge/React-19.2-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev)
 [![Vite](https://img.shields.io/badge/Vite-8.2-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev)
 [![License: MIT](https://img.shields.io/badge/License-MIT-00ff66?style=for-the-badge)](LICENSE)
 
-[🌐 Live Hosted DApp](https://aexes-arena-monad.vercel.app/) • [📜 Verified Smart Contract](https://testnet.monadexplorer.com/address/0xa89355a37E3486a4d736aA53079addCEFb29907c) • [📖 Pitch Deck & Rubric](#-hackathon-rubric--judge-evaluation-matrix)
+[🌐 Launch Live DApp](https://aexes-arena-monad.vercel.app/) • [📜 Verified Smart Contract](https://testnet.monadexplorer.com/address/0xa89355a37E3486a4d736aA53079addCEFb29907c) • [📖 Architecture & Docs](#️-technical-architecture)
 
 </div>
 
 ---
 
 ## 📑 Table of Contents
-- [⚡ Quick Links & Deployment Info](#-quick-links--deployment-info)
-- [🎮 What is Aexes Arena?](#-what-is-aexes-arena)
-- [✨ Core Features & Gameplay](#-core-features--gameplay)
+- [⚡ Protocol Deployments & Network Details](#-protocol-deployments--network-details)
+- [🎮 Overview & Autonomous World Architecture](#-overview--autonomous-world-architecture)
+- [✨ Core Features & Gameplay Mechanics](#-core-features--gameplay-mechanics)
 - [🏗️ Technical Architecture](#️-technical-architecture)
-- [🚀 1-Minute Quickstart](#-1-minute-quickstart)
-- [⚙️ Environment Configuration](#️-environment-configuration)
+- [⚡ Parallel EVM Execution & Concurrency](#-parallel-evm-execution--concurrency)
+- [💎 Protocol Economics & Game Theory](#-protocol-economics--game-theory)
 - [📜 Smart Contract Specification](#-smart-contract-specification)
 - [🕹️ Controls & Navigation](#️-controls--navigation)
-- [🏆 Hackathon Rubric & Judge Evaluation Matrix](#-hackathon-rubric--judge-evaluation-matrix)
-- [🗺️ Future Roadmap & Monetization](#️-future-roadmap--monetization)
+- [🚀 Local Development & Quickstart](#-local-development--quickstart)
+- [⚙️ Environment Configuration](#️-environment-configuration)
+- [🗺️ Protocol Roadmap](#️-protocol-roadmap)
 - [📄 License](#-license)
 
 ---
 
-## ⚡ Quick Links & Deployment Info
+## ⚡ Protocol Deployments & Network Details
 
-| Resource | Value / Direct Link |
+| Parameter | Value / Direct Link |
 | :--- | :--- |
-| **🌐 Public Live URL** | [Open the live Aexes Arena DApp](https://aexes-arena-monad.vercel.app/) |
+| **🌐 Production DApp** | [aexes-arena-monad.vercel.app](https://aexes-arena-monad.vercel.app/) |
 | **📜 Contract Address** | [`0xa89355a37E3486a4d736aA53079addCEFb29907c`](https://testnet.monadexplorer.com/address/0xa89355a37E3486a4d736aA53079addCEFb29907c) |
 | **🔗 Block Explorer** | [Monad Testnet Explorer](https://testnet.monadexplorer.com) |
 | **⛓️ Chain ID** | `10143` (`0x279f` in hexadecimal) |
-| **⚡ Monad RPC URL** | `https://testnet-rpc.monad.xyz` |
-| **💎 Native Currency** | `MON` (18 Decimals) |
+| **⚡ Monad RPC Endpoint** | `https://testnet-rpc.monad.xyz` |
+| **💎 Native Gas Currency** | `MON` (18 Decimals) |
 
 ---
 
-## 🎮 What is Aexes Arena?
+## 🎮 Overview & Autonomous World Architecture
 
-**Aexes Arena // Viper Protocol** is a 100% autonomous, wallet-native multiplayer cyber snake arcade game built directly on the **Monad Testnet**.
+**Aexes Arena // Viper Protocol** is a 100% autonomous, wallet-native multiplayer cyber snake arcade game built natively on the **Monad Blockchain**.
 
-> **The Web3 Problem**: 95% of "Web3 games" are traditional centralized Web2 games running on private AWS servers with cosmetic NFTs. If the developers shut down their cloud server, the game ceases to exist.
+> **Decentralized Game Paradigm**: Traditional Web3 games rely heavily on centralized cloud servers (AWS, WebSockets, Firebase) while using the blockchain merely for cosmetic NFT gating. If the server goes dark, the game dies.
 > 
-> **The Aexes Arena Solution**: **Zero centralized servers. Zero off-chain databases.** The Monad blockchain **is** the game state machine, physics engine, and multiplayer event relay. Any client, bot, or AI agent can permissionlessly read and write to the arena ledger.
+> **The Autonomous World Model**: Aexes Arena operates with **Zero centralized game servers and Zero private databases**. The Monad EVM serves as the definitive state machine, physics engine, and multiplayer event relay. Any client, bot, or autonomous AI agent can permissionlessly read, render, and execute state transitions directly on-chain.
 
 ---
 
-## ✨ Core Features & Gameplay
+## ✨ Core Features & Gameplay Mechanics
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -76,32 +78,32 @@
 ```
 
 ### 1. 📐 $25 \times 25$ Discrete Tactical Matrix
-- Discrete grid coordinate space spanning from $[-12, -12]$ to $[+12, +12]$.
-- Outer laser hazard fence, corner blast shields, and central cross-axial power conduits.
+- Discrete coordinate space spanning $[-12, -12]$ to $[+12, +12]$.
+- Outer laser hazard perimeter, corner blast shields, and central cross-axial power conduits.
 
 ### 2. 💎 Dynamic Shard Harvesting
-Three tiers of energy collectibles spawn across open tiles:
-- **● Plasma Orbs** (+10 pts, Cyan `#00e5ff`): Common energy nodes.
-- **◆ Overdrive Cells** (+25 pts, Amber `#ffaa00`): Faceted energy crystals.
-- **★ Quantum Cores** (+50 pts, Crimson `#ff3b30`): Hyper-dimensional power nodes.
+Three tiers of energy collectibles spawn across open sector coordinates:
+- **● Plasma Orbs** (+10 pts, Cyan `#00e5ff`): Standard high-frequency energy nodes.
+- **◆ Overdrive Cells** (+25 pts, Amber `#ffaa00`): Concentrated power crystals.
+- **★ Quantum Cores** (+50 pts, Crimson `#ff3b30`): Rare hyper-dimensional reactors.
 
 ### 3. 🐍 Reactive Snake Tail Growth
-- Harvesting shards dynamically grows your ship's body tail nodes.
-- Body nodes snap cleanly to past tile coordinates in your unique deterministic wallet color (`--player-color`).
+- Harvesting shards dynamically attaches trailing kinetic nodes behind your pilot vessel.
+- Tail nodes calculate previous coordinate histories in your unique deterministic wallet color (`--player-color`).
 
-### 4. 🔥 Combo Multipliers & Floating Hit Popups
-- Collecting shards consecutively within 6 seconds increases the combo counter (`x2`, `x3`, `x4`...) and point yield.
-- Retro arcade floating damage/score text floats above your avatar on every collection.
+### 4. 🔥 Combo Multipliers & Tactical Feedback Popups
+- Successive shard captures within a 6-second window trigger combo scaling multipliers (`x2`, `x3`, `x4`...) with accelerated point accrual.
+- High-contrast floating score popups and tactical HUD notifications render upon collection.
 
 ### 5. 👑 Reigning Arena Champion Crown
-- The top-ranked pilot on the live leaderboard is automatically crowned with a floating golden cyber trophy (`👑`) in real time.
+- The top-ranked pilot on the live decentralized leaderboard is dynamically crowned with a real-time floating cyber trophy (`👑`).
 
-### 6. 🎵 Built-In Chiptune Audio Synthesizer
-- **136 BPM Retro Soundtrack**: Zero-asset Web Audio API tracker with driving electro bassline, 8-bit pulse arpeggios, lead melody, and synthesized drum noise.
-- **Dual Hardware Toggles**: Separate `[🎵 BGM ON/OFF]` and `[🔊 SFX ON/OFF]` controls.
+### 6. 🎵 Zero-Asset Chiptune Audio Synthesizer
+- **136 BPM Retro Soundtrack**: Custom synthesized Web Audio API sound generator with driving electro bassline, 8-bit pulse arpeggios, lead melody, and synthesized drum noise.
+- **Dedicated Hardware Controls**: Independent `[🎵 BGM ON/OFF]` and `[🔊 SFX ON/OFF]` telemetry toggles.
 
-### 7. 🕹️ Industrial Cyber-Tactical CRT UI
-- Scanline raster overlay, RGB subpixel shadow mask, recessed green/amber LCD telemetry readouts, corner cross-rivets (`✚`), and 3D tactile buttons with mechanical click snaps.
+### 7. 🕹️ Industrial Cyber-Tactical CRT HUD
+- Scanline raster overlay, RGB subpixel phosphor mask, recessed green/amber LCD telemetry monitors, corner structural rivets (`✚`), and 3D mechanical bevels.
 
 ---
 
@@ -109,8 +111,8 @@ Three tiers of energy collectibles spawn across open tiles:
 
 ```mermaid
 graph TD
-    A[React 19 Cyberpunk Frontend] -->|1. Sign join/move Transaction| B[BrowserProvider / MetaMask]
-    B -->|2. Broadcast Transaction| C[Monad Testnet EVM Node]
+    A[React 19 Cyberpunk Frontend] -->|1. Sign join/move Transaction| B[BrowserProvider / Web3 Wallet]
+    B -->|2. Broadcast Transaction| C[Monad High-Throughput EVM Node]
     C -->|3. State Execution & emit Moved| D[(Monad Smart Contract Storage)]
     D -->|4. Query Filter Moved Events| E[JsonRpcProvider / Monad RPC]
     E -->|5. Multi-Peer State Sync 3.0s| A
@@ -118,65 +120,35 @@ graph TD
 
 | Layer | Technology | Purpose |
 | :--- | :--- | :--- |
-| **Frontend Framework** | React 19 + Vite 8 | Ultra-fast rendering & Hot Module Replacement |
-| **Blockchain Bridge** | Ethers.js v6 | EVM RPC Provider, Signer & Contract Abstraction |
-| **Sound System** | Web Audio API | Zero-dependency synthesized chiptune BGM & tactile SFX |
-| **Styling & Shaders** | Custom CSS3 Matrix | CRT Scanline raster, 3D mechanical bevels & LCD displays |
-| **Smart Contract** | Solidity 0.8.x | Ledger state storage, player coordinate tracking & event log emission |
+| **Frontend Framework** | React 19 + Vite 8 | Ultra-low latency rendering, Hot Module Replacement & reactive state |
+| **Blockchain Bridge** | Ethers.js v6 | EVM JSON-RPC provider, Signer orchestration & event filter pipeline |
+| **Sound Engine** | Web Audio API | Zero-asset, low-footprint chiptune soundtrack & procedural SFX synth |
+| **Styling & Shaders** | Custom CSS3 Matrix | CRT Scanline raster, 3D tactile mechanical buttons & LCD telemetry |
+| **Smart Contract** | Solidity ^0.8.20 | On-chain coordinate storage, state verification & event log dispatch |
 
 ---
 
-## 🚀 1-Minute Quickstart
+## ⚡ Parallel EVM Execution & Concurrency
 
-### Prerequisites
-- [Node.js](https://nodejs.org/) v18+ or v20+
-- [MetaMask](https://metamask.io/) or any EVM Web3 Wallet
+Monad's pipelined execution and superscalar parallel EVM provide the exact foundation required for fully on-chain multiplayer worlds:
 
-### Step 1: Clone Repository
-```bash
-git clone https://github.com/your-username/aexes-arena.git
-cd aexes-arena
-```
-
-### Step 2: Install Dependencies
-```bash
-npm install
-```
-
-### Step 3: Configure Environment
-Create a `.env` file in the root directory:
-```env
-VITE_ARENA_ADDRESS=0xa89355a37E3486a4d736aA53079addCEFb29907c
-VITE_MONAD_RPC=https://testnet-rpc.monad.xyz
-VITE_DEPLOYMENT_BLOCK=0
-```
-
-### Step 4: Run Development Server
-```bash
-npm run dev
-```
-Open **`http://localhost:5173/`** in your browser.
-
-### Step 5: Build for Production
-```bash
-npm run build
-```
+- **Isolated Storage Slots**: Player coordinate states (`x`, `y`, `joined`) reside in separate storage partitions indexed by `msg.sender`, enabling parallel transaction execution without state locks.
+- **Sub-Second Finality**: Immediate state commitments allow high-frequency pilot navigation without waiting for conventional block confirmation bottlenecks.
+- **Low Gas Overhead**: Minimal state footprint ensures permissionless on-chain movement remains viable at scale.
 
 ---
 
-## ⚙️ Environment Configuration
+## 💎 Protocol Economics & Game Theory
 
-| Variable | Description | Default Value |
-| :--- | :--- | :--- |
-| `VITE_ARENA_ADDRESS` | Deployed Arena Smart Contract address on Monad | `0xa89355a37E3486a4d736aA53079addCEFb29907c` |
-| `VITE_MONAD_RPC` | High-throughput Monad JSON-RPC endpoint | `https://testnet-rpc.monad.xyz` |
-| `VITE_DEPLOYMENT_BLOCK`| Starting block number for event log filtering optimization | `0` |
+1. **Wager Battle Royales**: Smart contract escrow pools where entering pilots stake `MON`, and survival rankings/shard scores determine autonomous prize distributions.
+2. **On-Chain Bounty System**: Pilots place smart contract bounties on the reigning `#1 Arena Champion`, automatically rewarding whichever player out-scores or overtakes the leader.
+3. **Cosmetic Chassis & Trail Minting**: Monad token burn/escrow mechanics allowing pilots to unlock verifiable on-chain ship chassis and laser trail color profiles.
 
 ---
 
 ## 📜 Smart Contract Specification
 
-**Contract Address**: [`0xa89355a37E3486a4d736aA53079addCEFb29907c`](https://testnet.monadexplorer.com/address/0xa89355a37E3486a4d736aA53079addCEFb29907c)
+**Live Deployment**: [`0xa89355a37E3486a4d736aA53079addCEFb29907c`](https://testnet.monadexplorer.com/address/0xa89355a37E3486a4d736aA53079addCEFb29907c)
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -207,46 +179,65 @@ interface IAexesArena {
 | **Move Left** | `A` or `← Arrow` | `◀` | Translates player coordinate by $(-1, 0)$ |
 | **Move Down** | `S` or `↓ Arrow` | `▼` | Translates player coordinate by $(0, -1)$ |
 | **Move Right** | `D` or `→ Arrow` | `▶` | Translates player coordinate by $(+1, 0)$ |
-| **Toggle Music** | Header Button | `[🎵 BGM ON/OFF]` | Starts / mutes 136 BPM chiptune background music |
-| **Toggle SFX** | Header Button | `[🔊 SFX ON/OFF]` | Enables / disables tactile clicks and pickup chimes |
+| **Toggle Music** | Header Button | `[🎵 BGM ON/OFF]` | Toggles 136 BPM procedural chiptune background music |
+| **Toggle SFX** | Header Button | `[🔊 SFX ON/OFF]` | Toggles tactile clicks, movement chimes, and pickup audio |
 
 ---
 
-## 🏆 Hackathon Rubric & Judge Evaluation Matrix
+## 🚀 Local Development & Quickstart
 
-### 1. Basic Eligibility (100 / 100 Points)
-- [x] **Public GitHub Repository** (25 pts)
-- [x] **Complete Comprehensive README** with live links & contract address (25 pts)
-- [x] **Smart Contract Deployed on Monad Testnet** at `0xa893...907c` (25 pts)
-- [x] **Publicly Hosted DApp** accessible on web (25 pts)
+### Prerequisites
+- [Node.js](https://nodejs.org/) v18+ or v20+
+- [MetaMask](https://metamask.io/) or any compatible Web3 EVM wallet connected to Monad Testnet
 
-### 2. Project Working (100 / 100 Points)
-- [x] **All Announced Functions Working**: Real-time movements, shard harvesting, combo timers, leader crowns, audio synth (25 pts)
-- [x] **Live On-Chain Transaction**: Instant on-chain state execution during live demo (25 pts)
-- [x] **Verified Contract**: Public ABI and verified events on Monad Explorer (25 pts)
-- [x] **Zero-Friction Reproduction**: 1-minute quickstart from README (25 pts)
+### 1. Clone Repository
+```bash
+git clone https://github.com/AnilMarneni/Aexes-Arena.git
+cd Aexes-Arena
+```
 
-### 3. Innovation & Originality (20 Bonus Points)
-- **100% Autonomous World**: No AWS, no WebSockets, no off-chain game server. The Monad ledger is the game engine.
-- **Parallel EVM Demonstration**: Multi-player coordinate updates hit independent storage slots concurrently without single-thread lock contention.
+### 2. Install Dependencies
+```bash
+npm install
+```
 
-### 4. Product-Market Fit (PMF) (20 Bonus Points)
-- Bridges the gap between casual retro arcade nostalgia and high-speed blockchain infrastructure.
-- Zero-download, zero-asset browser audio and fast-paced competitive mechanics.
+### 3. Configure Environment Variables
+Create a `.env` file in the project root:
+```env
+VITE_ARENA_ADDRESS=0xa89355a37E3486a4d736aA53079addCEFb29907c
+VITE_MONAD_RPC=https://testnet-rpc.monad.xyz
+VITE_DEPLOYMENT_BLOCK=0
+```
 
-### 5. Revenue Model & Tokenomics (20 Bonus Points)
-- **Wager Tournaments**: $1$ MON entry pool battle royales with smart contract distribution.
-- **Bounty Hunter System**: Players place on-chain bounties to take down the reigning #1 Leader.
-- **Cosmetic Skin Mints**: Burning MON to unlock custom ship chassis & laser trail shaders.
+### 4. Start Local Development Server
+```bash
+npm run dev
+```
+Open **`http://localhost:5173/`** in your browser.
+
+### 5. Build for Production
+```bash
+npm run build
+```
 
 ---
 
-## 🗺️ Future Roadmap & Monetization
+## ⚙️ Environment Configuration
 
-- [ ] **Phase 1 (Current)**: Autonomous Grid Matrix, Shard Harvesting, Chiptune Synthesizer, Real-Time Leaderboard.
-- [ ] **Phase 2**: ERC-4337 Session Keys for zero-popup instant arcade movement on every keypress.
-- [ ] **Phase 3**: Wager Arena smart contract pools with automated prize distribution.
-- [ ] **Phase 4**: Autonomous AI Agent Pilot SDK (allowing external LLM/Reinforcement Learning bots to compete with human pilots).
+| Variable | Description | Production Default |
+| :--- | :--- | :--- |
+| `VITE_ARENA_ADDRESS` | Deployed Arena Smart Contract address on Monad | `0xa89355a37E3486a4d736aA53079addCEFb29907c` |
+| `VITE_MONAD_RPC` | High-throughput Monad JSON-RPC endpoint | `https://testnet-rpc.monad.xyz` |
+| `VITE_DEPLOYMENT_BLOCK`| Starting block height for event log filtering optimization | `0` |
+
+---
+
+## 🗺️ Protocol Roadmap
+
+- [x] **Phase 1: Genesis Matrix (Live)**: Autonomous grid matrix, shard harvesting, procedural audio synthesizer, real-time leaderboard, and responsive cyber CRT HUD.
+- [ ] **Phase 2: Session Keys (ERC-4337)**: Gasless and confirmation-free instantaneous keystroke execution via ephemeral session keys.
+- [ ] **Phase 3: Autonomous Arena Pools**: On-chain wagering contracts with automated winner distributions and bounty hunters.
+- [ ] **Phase 4: Autonomous Agent Pilot SDK**: Permissionless Python / Rust SDK enabling autonomous AI agents and reinforcement learning bots to compete alongside human pilots.
 
 ---
 
